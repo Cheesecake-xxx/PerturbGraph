@@ -1,0 +1,139 @@
+{
+  "schema_version": 1,
+  "dataset_id": "NormanWeissman2019_filtered",
+  "verification_date": "2026-12-03",
+  "verification_timezone": "Asia/Shanghai",
+  "download_status": "downloaded_checksum_verified_and_readonly_audited",
+  "download_authorized": true,
+  "source": {
+    "provider": "scPerturb",
+    "record_id": 13350497,
+    "collection_version": "1.4",
+    "record_url": "https://zenodo.org/records/13350497",
+    "doi": "10.5281/zenodo.13350497",
+    "metadata_url": "https://zenodo.org/api/records/13350497",
+    "license": "CC-BY-4.0"
+  },
+  "file": {
+    "name": "NormanWeissman2019_filtered.h5ad",
+    "url": "https://zenodo.org/api/records/13350497/files/NormanWeissman2019_filtered.h5ad/content",
+    "size_bytes": 698680199,
+    "checksum": {
+      "algorithm": "md5",
+      "value": "c870e6967d91c017d9da827bab183cd6"
+    },
+    "local_path": "data/raw/NormanWeissman2019_filtered.h5ad",
+    "local_checksum_verified": true,
+    "local_sha256": "efde6f5301fe256725dce1d980f37bd96a13481a9a16135515897368e631affc"
+  },
+  "study": {
+    "paper_title": "Exploring genetic interaction manifolds constructed from rich single-cell phenotypes",
+    "paper_doi": "10.1126/science.aax4438",
+    "pmid": 31395745,
+    "geo": "GSE133344",
+    "cell_line": "K562",
+    "perturbation_type": "CRISPRa",
+    "evidence_level": "official_metadata_and_processing_code"
+  },
+  "reported_statistics": {
+    "n_cells": 111445,
+    "n_perturbation_conditions": 236,
+    "median_detected_genes_per_cell": 3233,
+    "n_genes": null,
+    "evidence": "reports/evidence/scperturb-norman-metadata.json",
+    "metadata_record_id": 10044268,
+    "note": "Metadata row references an older collection record; counts require verification against selected v1.4 file. 3233 is not n_vars."
+  },
+  "local_file_audit": {
+    "n_obs": 111445,
+    "n_vars": 33694,
+    "obs_columns": [
+      "guide_id",
+      "read_count",
+      "UMI_count",
+      "coverage",
+      "gemgroup",
+      "good_coverage",
+      "number_of_cells",
+      "tissue_type",
+      "cell_line",
+      "cancer",
+      "disease",
+      "perturbation_type",
+      "celltype",
+      "organism",
+      "perturbation",
+      "nperts",
+      "ngenes",
+      "ncounts",
+      "percent_mito",
+      "percent_ribo"
+    ],
+    "var_columns": [
+      "ensemble_id",
+      "ncounts",
+      "ncells"
+    ],
+    "control_counts": {
+      "explicit_NegCtrl": 11855,
+      "no_reads_found": 0,
+      "primary_NegCtrl0_candidates": 2038,
+      "expanded_candidates_excluding_author_exception": 7275
+    },
+    "single_target_counts": {
+      "cells": 57831,
+      "targets": 105
+    },
+    "combination_counts": {
+      "cells": 41759,
+      "conditions": 131
+    },
+    "batch_values": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "matrix_encoding": "csc_matrix",
+    "expression_scale": "nonnegative integer-valued float32, count-like; X matches provided ncounts/ngenes",
+    "report_directory": "reports/data-audit",
+    "raw_post_audit_checksum_unchanged": true
+  },
+  "source_code": {
+    "repository": "sanderlab/scPerturb",
+    "commit": "b69f72a070a92bcbaf41e7f9897b11598109ab48",
+    "notebook": "dataset_processing/notebooks/data_processing_JS.ipynb",
+    "guide_column_expected": "guide_id",
+    "condition_column_expected": "perturbation",
+    "control_label_expected": "control",
+    "batch_candidate_expected": "gemgroup",
+    "independent_batch_column_verified": false,
+    "warning": "Source code maps both two-NegCtrl and no_reads_found to control. Separate after local inspection; expected columns are not file-verified."
+  },
+  "evidence_files": [
+    "reports/evidence/zenodo-13350497-selected.json",
+    "reports/evidence/scperturb-norman-metadata.json",
+    "reports/evidence/scperturb-source-excerpts.json"
+  ],
+  "pending": [
+    "User review of stage2 before model development",
+    "RHOXF2/RHOXF2B remains ambiguous and excluded from training targets",
+    "Independent biological replicate labels unavailable"
+  ],
+  "download_report": "reports/download-audit/download-verification.json",
+  "stage2": {
+    "status": "complete",
+    "config": "configs/stage2.json",
+    "processed_directory": "data/processed/norman2019-v1",
+    "report": "reports/stage2/08-stage2-completion.md",
+    "validation": "reports/stage2/validation.json",
+    "n_cells": 54243,
+    "n_genes": 2000,
+    "n_targets": 104,
+    "model_training_performed": false
+  }
+}

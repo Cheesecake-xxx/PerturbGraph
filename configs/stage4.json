@@ -1,0 +1,17 @@
+{
+  "seed": 42,
+  "CPU_threads": 4,
+  "k_values": [8, 12, 16],
+  "strategies": ["mutual", "union"],
+  "adjustment": "equal-weight gemgroup x control_type strata; within-stratum centering",
+  "minimum_detected_cells": 20,
+  "minimum_detected_gemgroups": 4,
+  "minimum_absolute_correlation": 0.1,
+  "variance_epsilon": 1e-12,
+  "stability_repeats": 12,
+  "subsample_fraction": 0.8,
+  "minimum_edge_selection_frequency": 0.75,
+  "minimum_sign_agreement": 0.9,
+  "null_permutations": 3,
+  "selection_rule": "maximize nonisolated eligible nodes, largest component, median edge stability; then prefer K closest to 12 and fewer edges; exact method tie prefers Pearson"
+}

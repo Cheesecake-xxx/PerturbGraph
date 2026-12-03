@@ -1,0 +1,5 @@
+import type {Prediction,Network} from '../types/api';
+export function rows(prediction:Prediction,network:Network){const names=new Map(network.nodes.map(n=>[n.gene_id,n.symbol]));return prediction.gene_ids.map((id,i)=>({gene_id:id,symbol:names.get(id)||id,delta:prediction.response[i]}))}
+export function csv(prediction:Prediction,network:Network){const quote=(v:string)=>'"'+v.replaceAll('"','""')+'"';return '\ufeffgene_id,symbol,predicted_mean_log_expression_delta\r\n'+rows(prediction,network).map(r=>`${quote(r.gene_id)},${quote(r.symbol)},${r.delta}`).join('\r\n')}
+export function histogram(values:number[],bins=30){const min=Math.min(...values),max=Math.max(...values);const width=(max-min||1)/bins;const counts=Array(bins).fill(0) as number[];values.forEach(v=>counts[Math.min(bins-1,Math.floor((v-min)/width))]++);return {counts,labels:counts.map((_,i)=>(min+(i+.5)*width).toPrecision(3))}}
+export function layout(n:number){return Array.from({length:n},(_,i)=>{const y=1-2*(i+.5)/n;const a=i*Math.PI*(3-Math.sqrt(5));const r=Math.sqrt(1-y*y)*110;return [Math.cos(a)*r,y*110,Math.sin(a)*r] as [number,number,number]})}

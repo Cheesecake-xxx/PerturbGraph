@@ -1,0 +1,31 @@
+{
+  "stage": "6A",
+  "seeds": [17, 29, 43, 71, 101],
+  "graph_modes": ["full_signed", "no_graph", "positive_only"],
+  "CPU_threads": 4,
+  "model": {
+    "input_dim": 19,
+    "hidden_dim": 32,
+    "condition_dim": 16,
+    "decoder_hidden_dim": 32,
+    "num_layers": 1,
+    "dropout": 0.2
+  },
+  "training": {
+    "optimizer": "AdamW",
+    "learning_rate": 0.001,
+    "weight_decay": 0.01,
+    "loss": "MSE",
+    "target_batch_size": 73,
+    "max_epochs": 300,
+    "patience": 30,
+    "minimum_improvement": 0.0,
+    "selection_metric": "validation macro MAE"
+  },
+  "development_response_source": "data/interim/stage3/development-data.npz",
+  "graph": "data/processed/norman2019-v1/graphs/graph_pearson.npz",
+  "test_response_archive_policy": "never open, including for integrity hashing; file-stat checks only",
+  "model_selection_policy": "one fixed configuration per graph mode; retain all five seeds, no best-seed selection",
+  "sensitivity_experiments": [],
+  "real_test_predictions": false
+}

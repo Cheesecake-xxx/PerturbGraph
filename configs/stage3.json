@@ -1,0 +1,14 @@
+{
+  "seed": 42,
+  "CPU_threads": 4,
+  "control_components": 16,
+  "ridge_alphas": [0.1, 1, 10, 100, 1000],
+  "MLP_hidden_sizes": [32, 64],
+  "MLP_weight_decay": 0.01,
+  "MLP_dropout": 0.2,
+  "MLP_learning_rate": 0.001,
+  "MLP_max_epochs": 500,
+  "MLP_patience": 30,
+  "selection_metric": "validation macro RMSE",
+  "test_response_access": "numerical decoding forbidden"
+}

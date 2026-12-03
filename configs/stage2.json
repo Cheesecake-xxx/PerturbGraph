@@ -1,0 +1,14 @@
+{
+  "seed": 42,
+  "panel_size_max": 2000,
+  "normalization_target_sum": 10000,
+  "min_RNA_counts": 1000,
+  "min_detected_genes": 200,
+  "max_mito_percent": 20,
+  "min_target_cells": 50,
+  "min_group_cells": 5,
+  "control_main": ["NegCtrl0_NegCtrl0", "NegCtrl10_NegCtrl0", "NegCtrl11_NegCtrl0"],
+  "control_sensitivity": ["NegCtrl0_NegCtrl0"],
+  "HVG_fit_source": "training-role control cells only",
+  "min_HVG_detection_fraction": 0.01
+}

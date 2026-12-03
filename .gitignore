@@ -1,0 +1,44 @@
+# Local environments and caches
+.cache/
+.runtime/
+*.log
+*.xml
+.venv/
+.conda/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+.env
+.env.*
+!frontend/.env.example
+node_modules/
+frontend/.tmp/
+frontend/.browsers/
+frontend/test-results/
+frontend/playwright-report/
+# Data and trained artifacts are never tracked here.
+data/raw/*
+data/interim/*
+data/processed/*
+artifacts/*
+!data/raw/.gitkeep
+!data/interim/.gitkeep
+!data/processed/.gitkeep
+!artifacts/.gitkeep
+*.h5ad
+*.h5
+*.hdf5
+*.mtx
+*.mtx.gz
+*.pt
+*.pth
+*.ckpt
+*.npy
+*.npz
+# Local installation resolver reports can contain machine-specific paths.
+reports/pip-*-install.json
+reports/pip-*-install.log
+reports/pip-*-download.log

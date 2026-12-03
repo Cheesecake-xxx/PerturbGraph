@@ -1,0 +1,18 @@
+{
+  "seed": 42,
+  "CPU_threads": 4,
+  "model": {
+    "input_dim": 19,
+    "hidden_dim": 32,
+    "condition_dim": 16,
+    "decoder_hidden_dim": 32,
+    "num_layers": 1,
+    "dropout": 0.2
+  },
+  "graph": "data/processed/norman2019-v1/graphs/graph_pearson.npz",
+  "features": "artifacts/stage3/all-panel-gene-control-features.npz",
+  "scaler": "artifacts/stage3/feature-scaler.joblib",
+  "operation": "untrained real-input CPU forward check only",
+  "real_response_access": "forbidden for all splits",
+  "training": false
+}

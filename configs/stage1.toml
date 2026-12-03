@@ -1,0 +1,13 @@
+[runtime]
+device = "cpu"
+torch_threads = 4
+
+[dataset]
+manifest = "data/manifests/norman2019.json"
+download_authorized = true
+raw_directory = "data/raw"
+
+[scope]
+stage = "1-authorized-download-and-readonly-audit"
+allow_training = false
+allow_large_data_download = true
