@@ -1,0 +1,22 @@
+import {test,expect} from '@playwright/test';
+test('plain-language help covers data, graph signs and results with mouse, keyboard and touch',async({page})=>{
+ const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.goto('/');await expect(page.getByText('API connected',{exact:true})).toBeVisible();
+ await page.getByRole('button',{name:'Explain Panel genes',exact:true}).hover();
+ await expect(page.getByRole('tooltip')).toContainText('not every gene in a cell');
+ await page.getByRole('tooltip').hover();await page.waitForTimeout(200);await expect(page.getByRole('tooltip')).toBeVisible();
+ await page.keyboard.press('Escape');await expect(page.getByRole('tooltip')).toHaveCount(0);
+ await page.getByLabel('语言 / Language').selectOption('zh');
+ const panelHelp=page.getByRole('button',{name:'了解：面板基因',exact:true});await panelHelp.focus();await expect(page.getByRole('tooltip')).toContainText('不是细胞里的全部基因');await page.keyboard.press('Escape');
+ await panelHelp.click();await page.mouse.move(700,80);await expect(page.getByRole('tooltip')).toBeVisible();
+ await page.screenshot({path:'../reports/ui-help/overview-help.png',fullPage:true});
+ await page.getByRole('heading',{name:/探索表达响应/}).click();await expect(page.getByRole('tooltip')).toHaveCount(0);
+ await page.getByRole('button',{name:'基因网络',exact:true}).click();const negative=page.getByRole('checkbox',{name:/负相关/});await expect(negative).toBeChecked();
+ await page.getByRole('button',{name:'了解：负相关',exact:true}).click();await expect(negative).toBeChecked();await expect(page.getByRole('tooltip')).toContainText('有连线不等于');await page.keyboard.press('Escape');
+ await page.getByRole('button',{name:'AI 模型中心',exact:true}).click();await page.getByRole('button',{name:'了解：MAE',exact:true}).hover();await expect(page.getByRole('tooltip')).toContainText('越小越好');await expect(page.getByRole('tooltip')).toContainText('不是错误百分比');
+ await page.screenshot({path:'../reports/ui-help/metric-help.png',fullPage:true});await page.keyboard.press('Escape');
+ await page.getByRole('button',{name:'了解：Mean-response',exact:true}).click();await expect(page.getByRole('tooltip')).toContainText('不能区分不同目标');await page.keyboard.press('Escape');
+ await page.setViewportSize({width:390,height:844});const help=page.getByRole('button',{name:'了解：Spearman',exact:true});await help.click();await expect(page.getByRole('tooltip')).toContainText('排序像不像');
+ const bounds=await page.getByRole('tooltip').boundingBox();expect(bounds!.x).toBeGreaterThanOrEqual(0);expect(bounds!.x+bounds!.width).toBeLessThanOrEqual(390);expect(bounds!.y).toBeGreaterThanOrEqual(0);expect(bounds!.y+bounds!.height).toBeLessThanOrEqual(844);
+ await page.screenshot({path:'../reports/ui-help/mobile-help.png',fullPage:true});expect(errors).toEqual([]);
+});

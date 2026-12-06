@@ -55,7 +55,7 @@ flowchart LR
 ```text
 src/perturbgraph/    科研模型、预处理、训练、评价接口
 backend/            真实CPU推理服务、请求模型、测试
-frontend/           React/Three.js五页面、组件与浏览器验收
+frontend/           React/Three.js七页面、组件与浏览器验收
 configs/            冻结阶段配置
 scripts/            复现脚本及完整系统启动器
 artifacts/          本地模型及delivery运行制品包（Git忽略）
@@ -109,7 +109,7 @@ npm run dev
 
 ## 使用与演示
 
-首页确认连接→网络搜索ARID1A→模拟器Predict→查看热图/表格/CSV→点击基因详情→模型中心切验证/测试并查看PTPN13已有解释。FOXF1用于展示零特征警告。刷新会清空内存中的预测，但哈希路由可恢复；没有后端历史记录时不伪造记录。[现场演示指南](reports/final/demo-guide.md)。
+首页确认连接→网络搜索ARID1A→模拟器Predict→查看热图/表格/CSV→点击基因详情→模型中心切验证/测试并查看PTPN13已有解释。FOXF1用于展示零特征警告。刷新会清空未保存的会话；显式保存的预测/比较和集合可从分析工作区恢复，后端仍无需历史接口。[现场演示指南](reports/final/demo-guide.md)。
 
 ![真实三维网络](reports/final/screenshots/network.png)
 ![真实预测分析](reports/final/screenshots/analysis.png)
@@ -129,10 +129,18 @@ npm run build
 
 ## 已知限制
 
-GNN未超均值基线；共表达不等于因果；四个全零特征目标不可区分。仅支持固定K562/CRISPRa/面板，不用于临床。没有认证、持久历史或公网服务保障。需WebGL，低端设备可较慢，Three/ECharts懒加载chunk仍有体积提示。种子分歧不构成校准置信区间。详见[局限](docs/known-limitations.md)、[模型卡](reports/stage7/07-model-card.md)、[测试退休约束](docs/TEST_SET_RETIRED.md)。
+GNN未超均值基线；共表达不等于因果；四个全零特征目标不可区分。仅支持固定K562/CRISPRa/面板，不用于临床。有浏览器IndexedDB本地历史，无身份认证、跨设备同步或公网服务保障。需WebGL，低端设备可较慢，Three/ECharts懒加载chunk仍有体积提示。种子分歧不构成校准置信区间。详见[局限](docs/known-limitations.md)、[模型卡](reports/stage7/07-model-card.md)、[测试退休约束](docs/TEST_SET_RETIRED.md)。
 
 ## 文档与历史
 
 [系统架构](docs/system-architecture.md) · [模型](docs/model-description.md) · [数据](docs/data-description.md) · [API](docs/api-guide.md) · [用户指南](docs/user-guide.md) · [课程报告](reports/final/course-report.md)。历史索引保留在reports/stage2、stage3、stage4、stage4_5、stage5、stage6、stage6B、stage7、stage8、stage9；阶段0方案来自会话，阶段1由环境记录和data-audit承接，无伪造缺失报告。
 
 本次只做本地版本控制，不创建远程仓库或公开上传。大型数据、模型、缓存、临时日志不纳入Git；历史正式实验制品仍保留本地。数据许可不自动替代项目源码许可，若未来公开发布，应另行确认源码许可与作者信息。
+
+## 阶段11：交互式科研工作台
+
+保留原五页并增加双目标预测比较与个人分析工作区。网络支持1/2/3跳、BFS最短关联路径、符号/强度/度数过滤；预测响应可着色映射到网络。表达分析支持幅度、方向、搜索、TopK、集合热图与原值CSV。双目标采用相同配置顺序调用真实单基因模型，按正式ID对齐并展示A-B、相关性和TopK重叠；不宣称联合扰动。
+
+IndexedDB保存原始响应、模型信息、筛选设置、备注、选中基因和集合。保存后可搜索/打开/删除并导出JSON/CSV；仅本浏览器/origin有效，无云同步或JSON导入。中英文和通俗帮助继续可用。
+
+[阶段11报告](reports/stage11/README.md) · [完整操作指南](reports/stage11/user-guide.md)。新增功能18项单元测试、4条真实浏览器流程及类型/生产构建验证；原阶段10的验收记录继续保留供追溯。科学结论没有改变。

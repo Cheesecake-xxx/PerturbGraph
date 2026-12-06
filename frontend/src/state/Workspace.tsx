@@ -1,0 +1,9 @@
+import {createContext,useContext,useState,type ReactNode} from 'react';import type {Prediction,Gene} from '../types/api';
+export interface ExpressionFilter {query:string;sort:string;minimum:number;direction:string;topK:number;collection:boolean}
+export interface GraphOptions{radius:number;local:boolean;strength:number;degree:number;path:string[]|null;pathA:string|null;pathB:string|null;mapped:boolean;threshold:number;useCollection:boolean;positive:boolean;negative:boolean;predictionChoice:string}
+export const initialGraph:GraphOptions={radius:1,local:false,strength:0,degree:0,path:[],pathA:null,pathB:null,mapped:false,threshold:0,useCollection:false,positive:true,negative:true,predictionChoice:'single'};
+export const initialFilter:ExpressionFilter={query:'',sort:'absolute',minimum:0,direction:'all',topK:2000,collection:false};
+function useWorkspaceState(){const [comparisonK,setComparisonK]=useState(20);const [graphOptions,setGraphOptions]=useState<GraphOptions>(initialGraph);const [result,setResult]=useState<Prediction|null>(null),[comparison,setComparison]=useState<[Prediction,Prediction]|null>(null),[selected,setSelected]=useState<string|null>(null),[target,setTarget]=useState<Gene|null>(null),[filter,setFilter]=useState<ExpressionFilter>(initialFilter),[collectionIds,setCollectionIds]=useState<string[]>([]),[notice,setNotice]=useState('');return {comparisonK,setComparisonK,graphOptions,setGraphOptions,result,setResult,comparison,setComparison,selected,setSelected,target,setTarget,filter,setFilter,collectionIds,setCollectionIds,notice,setNotice}}
+const Context=createContext<ReturnType<typeof useWorkspaceState>|null>(null);
+export function WorkspaceProvider({children}:{children:ReactNode}){const state=useWorkspaceState();return <Context.Provider value={state}>{children}</Context.Provider>}
+export function useWorkspace(){const state=useContext(Context);if(!state)throw Error('WorkspaceProvider required');return state}

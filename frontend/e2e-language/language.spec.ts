@@ -1,0 +1,31 @@
+import {test,expect} from '@playwright/test';
+test('switches all pages, keeps predictions and graph, persists preference and exports unchanged data',async({page})=>{
+ const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));let predictions=0;page.on('request',r=>{if(r.url().endsWith('/api/predict'))predictions++});
+ await page.goto('/');await expect(page.getByText('API connected',{exact:true})).toBeVisible();
+ const language=page.getByLabel('语言 / Language');await language.selectOption('zh');
+ await expect(page.locator('html')).toHaveAttribute('lang','zh-CN');await expect(page.getByText('API 已连接',{exact:true})).toBeVisible();
+ await expect(page.getByRole('heading',{name:/探索表达响应。\s*理解模型局限。/})).toBeVisible();
+ await page.getByRole('button',{name:'基因网络',exact:true}).click();
+ const canvas=page.getByTestId('network-canvas');await expect(canvas).toBeVisible();await expect(canvas).toHaveAttribute('data-instance-count','2000');
+ await page.getByRole('textbox',{name:'搜索基因',exact:true}).fill('FOXF1');await page.getByRole('button',{name:/FOXF1 ENSG/}).click();
+ await expect(page.getByRole('heading',{name:'FOXF1',exact:true})).toBeVisible();
+ const oldFrames=Number(await canvas.getAttribute('data-render-frames'));
+ await language.selectOption('en');await expect(page.getByRole('button',{name:'Reset view'})).toBeVisible();
+ expect(Number(await canvas.getAttribute('data-render-frames'))).toBeGreaterThanOrEqual(oldFrames);
+ await language.selectOption('zh');await expect(page.getByRole('heading',{name:'FOXF1',exact:true})).toBeVisible();
+ await page.getByRole('button',{name:'扰动模拟器',exact:true}).click();await page.getByRole('textbox',{name:'搜索基因',exact:true}).fill('FOXF1');await page.getByRole('button',{name:/FOXF1 ENSG/}).click();
+ const response=page.waitForResponse(r=>r.url().endsWith('/api/predict'));await page.getByRole('button',{name:'预测响应',exact:true}).click();const result=await(await response).json();expect(result.response).toHaveLength(2000);
+ await expect(page.getByText(/ZERO_FEATURE_TARGET：/)).toBeVisible();await language.selectOption('en');await expect(page.getByText(/ZERO_FEATURE_TARGET:/)).toBeVisible();
+ await page.getByRole('button',{name:'Analyze full response'}).click();await language.selectOption('zh');await expect(page.getByRole('heading',{name:'全基因面板响应热图'})).toBeVisible();
+ const download=page.waitForEvent('download');await page.getByRole('button',{name:'导出原始 CSV'}).click();let csv='';for await(const chunk of(await(await download).createReadStream())!)csv+=chunk.toString();expect(csv.split('\r\n')[1].endsWith(','+String(result.response[0]))).toBe(true);expect(predictions).toBe(1);
+ await page.screenshot({path:'../reports/ui-language/chinese-analysis.png',fullPage:true});
+ await page.getByRole('button',{name:'AI 模型中心',exact:true}).click();await expect(page.getByRole('heading',{name:'已记录的模型性能'})).toBeVisible();await expect(page.getByText('0.033154',{exact:true})).toBeVisible();
+ await page.getByRole('textbox',{name:'搜索基因',exact:true}).fill('PTPN13');await page.getByRole('button',{name:/PTPN13 ENSG/}).click();await expect(page.getByText('目标特异分支敏感性 · 全部种子')).toBeVisible();
+ await page.reload();await expect(language).toHaveValue('zh');await expect(page.getByRole('heading',{name:'AI 模型中心'})).toBeVisible();
+ await page.setViewportSize({width:390,height:844});await expect(language).toBeVisible();expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+ await language.selectOption('en');await page.reload();await expect(page.locator('html')).toHaveAttribute('lang','en');expect(errors).toEqual([]);
+});
+test('connection error state switches without retrying the API',async({page})=>{
+ await page.route('http://127.0.0.1:8000/**',route=>route.abort());await page.goto('/');await expect(page.getByRole('heading',{name:'Unable to load the workspace'})).toBeVisible();
+ await page.getByLabel('语言 / Language').selectOption('zh');await expect(page.getByRole('heading',{name:'无法加载工作空间'})).toBeVisible();await expect(page.getByRole('button',{name:'重试',exact:true})).toBeVisible();
+});

@@ -4,7 +4,7 @@ export async function request<T>(path:string,body?:unknown):Promise<T>{
  const control=new AbortController();const timer=setTimeout(()=>control.abort(),30000);
  try{const response=await fetch(BASE+path,{signal:control.signal,method:body?'POST':'GET',headers:body?{'Content-Type':'application/json'}:undefined,body:body?JSON.stringify(body):undefined});
  if(!response.ok){let message=`HTTP ${response.status}`;try{const data=await response.json();message=typeof data.detail==='string'?data.detail:JSON.stringify(data.detail)}catch{}throw Error(message)}return await response.json();
- }catch(error){if(error instanceof DOMException&&error.name==='AbortError')throw Error('请求超时，请检查 CPU 服务状态');throw error}finally{clearTimeout(timer)}
+ }catch(error){if(error instanceof DOMException&&error.name==='AbortError')throw Error('Request timed out; check the CPU service.');throw error}finally{clearTimeout(timer)}
 }
 let networkPromise:Promise<Network>|undefined;
 export const api={health:()=>request<Health>('/health'),network:()=>networkPromise??(networkPromise=request<Network>('/api/network').catch(e=>{networkPromise=undefined;throw e})),

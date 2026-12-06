@@ -1,0 +1,234 @@
+{
+  "panel": {
+    "en": "These are the 2,000 genes this version can display and predict. It is a fixed selection, not every gene in a cell. The same order is used throughout the software.",
+    "zh": "这是当前版本能展示和预测的 2000 个基因，不是细胞里的全部基因。所有页面和模型都按同一份名单排列，方便逐项对照。"
+  },
+  "edges": {
+    "en": "A line joins two genes whose expression tends to vary together in control cells. Positive means the same direction; negative means opposite directions. A line does not prove one gene controls the other.",
+    "zh": "一条线表示：在未做目标干预的对照细胞中，这两个基因的表达常常一起变化。正相关是同向变化，负相关是反向变化。有连线不等于一个基因控制了另一个。"
+  },
+  "parameters": {
+    "en": "These are the adjustable numbers the model learned during training. More parameters do not automatically mean better predictions. This model is small enough to run on a CPU.",
+    "zh": "这是模型在训练中学到的可调数字的数量。可以理解为模型用来计算答案的内部设置；数量多不代表预测更准。当前模型较小，可以用 CPU 运行。"
+  },
+  "checkpoints": {
+    "en": "Five saved copies of the same model were trained with different random seeds. Ensemble mode averages their five answers; it is not five independent biological experiments and does not guarantee a better answer.",
+    "zh": "同一种模型用不同随机种子训练了五次，并分别保存。集成推理会把五个答案取平均。这不是五次独立生物实验，也不能保证平均后一定更准。"
+  },
+  "network": {
+    "en": "Each dot is a panel gene; lines are control-cell coexpression associations. Drag to rotate, scroll to zoom, and click a gene to inspect its neighbors. Dot positions are a viewing layout, not locations inside a cell.",
+    "zh": "每个点是一个基因，线表示从对照细胞中算出的共表达关联。拖动旋转、滚轮缩放，点击基因看邻居。点摆在哪里只是为了方便看图，不是基因在细胞里的真实位置。"
+  },
+  "evidence": {
+    "en": "This is an accuracy result from the completed experiment, not the current prediction. The simple Mean-response baseline had lower error than Signed GraphSAGE on validation and final test data. The graph model has not shown a stable advantage.",
+    "zh": "这里是已经完成的实验成绩，不是你当前这次预测。简单的平均响应基线在验证集和最终测试集上误差更小，因此目前还不能说图模型更好。"
+  },
+  "data": {
+    "en": "The data comes from K562 cells in the Norman 2019 CRISPRa experiment. CRISPRa is intended to increase activity of a target gene. These results should not be directly applied to other cell types or to gene knockout.",
+    "zh": "数据来自 Norman 2019 的 K562 细胞 CRISPRa 实验。CRISPRa 的目的是增强目标基因活性。这些结果不能直接套到其他细胞类型，也不能当成基因敲除的结果。"
+  },
+  "isolates": {
+    "en": "An isolated gene has no retained lines in this graph. That may reflect little measured expression or insufficiently stable associations; it does not mean the gene has no biological role. The model can still use its global target information.",
+    "zh": "孤立基因就是在当前图里没有保留下来的连线。可能是测到的表达太少，也可能是关联不够稳定，不代表这个基因没有生物学作用。模型仍可通过全局目标信息计算预测。"
+  },
+  "splits": {
+    "en": "104 perturbation targets were divided by gene into 73 training, 16 validation and 15 test targets. Training teaches the model; validation selects settings; the retired test set gives the final check. These counts are targets, not cells.",
+    "zh": "104 个扰动目标按基因分成了 73 个训练目标、16 个验证目标和 15 个测试目标。训练用来学习，验证用来选择设置，测试用来做最终检查。这里数的是目标基因，不是细胞数量。"
+  },
+  "session": {
+    "en": "This area keeps only the latest prediction in this browser session. Switching language or pages keeps it; refreshing the page clears it. Use CSV export if you want to retain the numerical result.",
+    "zh": "这里仅保留当前浏览器会话里最近一次预测。切换页面或语言不会清空，刷新页面会清空。想保留结果，可以到表达分析页导出 CSV。"
+  },
+  "search": {
+    "en": "Search by a gene symbol, such as FOXF1, or an Ensembl identifier. Click a result to select it. This version only accepts the fixed panel; no matches means it could not find a panel match, not that the gene does not exist.",
+    "zh": "输入基因名称（如 FOXF1）或 Ensembl 编号，再点击结果选择。当前只支持固定面板中的基因。搜不到表示没找到面板匹配项，不代表这个基因不存在。"
+  },
+  "target": {
+    "en": "Choose the gene whose activity you want the model to treat as increased by CRISPRa. The model estimates the average response across the 2,000 panel genes; it does not simulate a complete cell or perform a laboratory experiment.",
+    "zh": "选择你想让模型按 CRISPRa 增强活性来处理的目标基因。模型随后估计 2000 个面板基因的平均表达响应，不是在模拟完整细胞，也没有真正做实验。"
+  },
+  "strategy": {
+    "en": "Ensemble averages five saved GraphSAGE predictions. Single seed uses just one saved copy. Mean-response gives the same average training response for every target and is an important reference because it performed better in the completed evaluation.",
+    "zh": "五种子集成把五个已保存模型的答案取平均；单种子只用其中一个。平均响应基线对不同目标都给出训练响应的平均值。它虽然简单，却在已有评估中表现更好，值得一起对照。"
+  },
+  "seed": {
+    "en": "A random seed controls random choices during training. These numbers select saved models; they are not intervention strengths or biological doses. Selecting a seed does not train a new model.",
+    "zh": "随机种子用来固定训练时的随机过程。这里的数字是在选择已保存的模型，不是干预强度或实验剂量。切换种子不会重新训练。"
+  },
+  "response": {
+    "en": "The model returns one predicted change for each panel gene. Positive means above the matched control average, negative means below, and near zero means little predicted change. These are predictions, not experimentally confirmed responses.",
+    "zh": "模型会为每个面板基因给出一个预测变化值。正数表示比匹配对照的平均表达高，负数表示更低，接近 0 表示预测变化较小。这些是预测，不是已经做实验确认的响应。"
+  },
+  "scale": {
+    "en": "Values are differences between average normalized, log-transformed expression levels. A value of 0.1 does not mean a 10% increase and is not a log2 fold change. Compare values on this same scale only.",
+    "zh": "这些值是归一化、取对数后的平均表达之差。0.1 不代表增加了 10%，也不是 log2 倍数变化。请在同一种尺度下比较，不能直接换算成百分比。"
+  },
+  "latency": {
+    "en": "This is the time reported by the backend for this prediction, including any wait for its inference lock. It does not include every browser or network step and is not a measure of prediction accuracy.",
+    "zh": "这是后端记录的本次预测用时，可能包含等待其他推理结束的时间。不包含所有浏览器和网络步骤。算得快不代表预测得准。"
+  },
+  "warnings": {
+    "en": "These messages explain when a prediction needs extra caution. In particular, FOXF1, HOXA13, MAP2K6 and PTPN13 have indistinguishable zero target features: the model cannot provide distinct target-specific answers for them.",
+    "zh": "这些提示告诉你哪些结果需要特别谨慎。尤其是 FOXF1、HOXA13、MAP2K6 和 PTPN13 的目标输入特征同为全零，模型无法根据这些特征给出可区分的目标特异答案。"
+  },
+  "absolute": {
+    "en": "This list shows up to 20 genes with the largest predicted change in either direction, ranked by distance from zero. A large number here does not establish statistical significance or biological importance.",
+    "zh": "这里按离 0 的距离排序，列出预测变化幅度最大的最多 20 个基因，不分增加还是减少。变化值大，不等于通过了统计显著性检验，也不一定更重要。"
+  },
+  "positive": {
+    "en": "These are up to 20 genes with the largest positive predicted changes relative to controls. Longer bars mean larger predicted increases on the displayed scale, not greater statistical confidence.",
+    "zh": "这里是相对对照预测增加最多的最多 20 个基因。柱子越长表示预测增加值越大，不表示结果越可靠或越显著。"
+  },
+  "negative": {
+    "en": "These are up to 20 genes with the most negative predicted changes relative to controls. Greater distance below zero means a larger predicted decrease. Negative coexpression edges are a different concept.",
+    "zh": "这里是相对对照预测减少最多的最多 20 个基因。柱子向 0 以下延伸得越远，表示预测减少幅度越大。它和网络里的负相关边不是一回事。"
+  },
+  "heatmap": {
+    "en": "Each small tile represents one gene, kept in the fixed panel order. Cyan means a predicted increase, coral a decrease, and dark colors a change nearer zero. Tile positions have no biological spatial meaning. Click a tile for that gene's details.",
+    "zh": "每个小色块代表一个基因，按固定面板顺序排列。青色表示预测增加，珊瑚色表示预测减少，较暗表示更接近 0。色块位置没有生物学空间含义。点击色块可查看对应基因。"
+  },
+  "distribution": {
+    "en": "Genes are grouped into ranges of predicted change. The horizontal axis is the change range; the vertical axis is how many genes fall into it. A tall bar near zero means many genes have small predicted changes.",
+    "zh": "把预测值按大小分段后，数一数每段有多少个基因。横轴是变化值范围，纵轴是基因数量。如果 0 附近的柱子很高，表示很多基因的预测变化较小。"
+  },
+  "values": {
+    "en": "This table contains the model's original numerical output. Search filters the displayed rows; sorting only changes viewing order. CSV export contains all 2,000 genes in the original panel order, not just the visible or filtered rows.",
+    "zh": "表格展示模型输出的原始数值。搜索只筛选显示内容，排序只改变查看顺序。CSV 会导出全部 2000 个基因并保留原面板顺序，不只导出当前页或筛选结果。"
+  },
+  "gene": {
+    "en": "This is the selected gene's measured control-cell context. Ensembl ID is its identifier; the name is a readable label. No biological function annotation is inferred here.",
+    "zh": "这里展示所选基因在对照数据中的情况。Ensembl ID 是基因编号，名称是便于阅读的标签。这里没有根据模型结果猜测基因的生物学功能。"
+  },
+  "degree": {
+    "en": "Degree is the number of retained neighbors in this graph, split into positive and negative correlations. It measures this graph's connections, not how biologically important the gene is.",
+    "zh": "度数就是这个基因在当前图里有多少个邻居，并分成正相关和负相关两类。连线多只表示当前图中的关联多，不等于这个基因更重要。"
+  },
+  "expression": {
+    "en": "Mean describes its typical normalized log-expression; variance describes how much it differs across control cells. Detection rate is the fraction of those cells where it was observed. gemgroup counts refer to experimental cell groups, not independent biological repeats.",
+    "zh": "平均值表示典型的归一化对数表达水平；方差表示不同对照细胞之间的波动。检出率表示有多少比例的细胞测到了它。gemgroup 是实验细胞分组，数量不能当作独立生物学重复次数。"
+  },
+  "features": {
+    "en": "These 19 input values summarize control expression: mean, variance, detection rate and 16 compressed coexpression features. They come from controls, not the target's observed perturbation response. A compressed feature is not a separate named biological pathway.",
+    "zh": "这 19 个输入值概括了对照中的平均表达、方差、检出率，以及 16 个压缩后的共表达特征。它们来自对照，不是从该目标的真实扰动答案里提取的。压缩特征不能直接当成某条生物通路。"
+  },
+  "neighbors": {
+    "en": "These genes are connected to the selected gene, ordered by absolute correlation strength. A value nearer +1 means stronger same-direction association; nearer -1 means stronger opposite-direction association. Neither establishes activation or repression.",
+    "zh": "这里列出与当前基因相连的邻居，按关联强度排序。越接近 +1 表示同向关联越强，越接近 -1 表示反向关联越强。两者都不能直接认定为激活或抑制调控。"
+  },
+  "architecture": {
+    "en": "First, the model reads each gene's control features and graph neighbors. It then shares information about the chosen target with every output gene and predicts a change for each. This describes a calculation, not proven biological signal propagation.",
+    "zh": "模型先读取每个基因的对照特征和图中邻居，再把所选目标的信息提供给所有输出基因，最后逐个算出表达变化。这是在解释计算流程，不是在证明生物信号真的沿图传播。"
+  },
+  "input": {
+    "en": "Each gene starts with 19 control-derived numbers, such as its typical expression and how its expression relates to other genes. These are summaries rather than the gene's full sequence or a complete description of its function.",
+    "zh": "每个基因先用 19 个来自对照数据的数字描述，比如平时表达多少、与其他基因如何一起变化。它们是简化摘要，不是基因完整序列，也不包含全部功能信息。"
+  },
+  "encoder": {
+    "en": "The same learned calculation turns every gene's 19 input values into 32 internal values. Sharing the calculation helps avoid storing a separate rule for each target. These 32 values have no direct expression units.",
+    "zh": "同一套学到的计算规则，把每个基因的 19 个输入转成 32 个内部数值。共享规则可避免为每个目标单独存一套答案。这 32 个值不是直接的表达量。"
+  },
+  "channels": {
+    "en": "The model considers the gene itself, its positively correlated neighbors and its negatively correlated neighbors separately. Neighbors with stronger absolute correlations contribute more within each channel. Negative association does not prove biological inhibition.",
+    "zh": "模型分开看基因自身、正相关邻居和负相关邻居。同一通道中，关联绝对值越强的邻居权重越大。负相关只是变化方向相反，不代表已证实的生物学抑制。"
+  },
+  "activation": {
+    "en": "ReLU is a simple rule that keeps positive internal values and sets negative ones to zero. Dropout randomly hides some internal values during training to reduce memorization; it is turned off for normal inference.",
+    "zh": "ReLU 是一个简单规则：保留内部正值，把负值置零。Dropout 在训练时随机隐藏部分内部值，帮助减少死记硬背；正常推理时已关闭，不会随机丢掉你的预测结果。"
+  },
+  "condition": {
+    "en": "A summary of the selected target is supplied to all 2,000 output genes, alongside each gene's graph context. That lets even an isolated target affect the calculation, but cannot distinguish targets with identical input features.",
+    "zh": "把所选目标的摘要提供给所有 2000 个输出基因，同时结合各基因的图信息。这样孤立目标也能参与计算，但如果两个目标输入特征完全相同，仍然无法区分它们。"
+  },
+  "decoder": {
+    "en": "The same small calculation combines a gene's context with the target summary to output one change value. Repeating it for all genes gives the 2,000-value response vector. The output is a prediction on the stated expression scale.",
+    "zh": "同一套小型计算，把一个基因的信息和目标摘要结合，算出一个变化值。对全部基因重复后，就得到 2000 维响应向量。输出是指定表达尺度上的预测。"
+  },
+  "performance": {
+    "en": "These are saved results from completed evaluation, not scores for the prediction you just ran. Validation was used for limited model selection; final test was the held-out last check. Each target has equal weight. The GNN rows average five separate model scores, not an ensemble score.",
+    "zh": "这里是之前评估保存的成绩，不是刚才这次预测的打分。验证集曾用于有限的模型选择，最终测试集用于最后检查；每个目标等权。GNN 行是五个单模型成绩的平均，不是集成预测的实测成绩。"
+  },
+  "mae": {
+    "en": "MAE is the average size of the prediction errors, ignoring direction. Smaller is better; zero would mean exact agreement. It uses the same expression-change scale as the predictions, so it is not an error percentage.",
+    "zh": "MAE 就是把预测与真实结果差了多少取绝对值，再求平均。越小越好，0 表示完全一致。它使用表达变化的同一尺度，不是错误百分比。"
+  },
+  "rmse": {
+    "en": "RMSE also measures prediction error, but gives large mistakes more influence than MAE. Smaller is better. Read it together with MAE instead of interpreting it as a percentage.",
+    "zh": "RMSE 也在衡量误差，但会更重地计算特别大的错误。越小越好。可以结合 MAE 一起看，同样不能当成百分比。"
+  },
+  "pearson": {
+    "en": "Pearson asks whether predicted and measured changes tend to move together across genes. Closer to +1 is better for this task; zero suggests little linear agreement. It can be high even when magnitudes are inaccurate, and is undefined for a constant vector.",
+    "zh": "Pearson 看的是：预测和真实变化是否大体一起升降。对本任务来说越接近 +1 越好，接近 0 表示线性对应较弱。即使相关高，数值大小也可能不准；全为常数时无法计算。"
+  },
+  "spearman": {
+    "en": "Spearman compares the ordering of genes by their predicted and measured changes. Closer to +1 means more similar ordering. It does not tell you whether the actual change sizes are accurate, and can be undefined for constant values.",
+    "zh": "Spearman 看的是：按变化值给基因排序时，预测和真实排序像不像。越接近 +1 越一致，但不能说明变化数值本身准确；常数值时可能无法计算。"
+  },
+  "sd": {
+    "en": "This shows how much the five separately trained model scores vary. Smaller means more consistent runs, not necessarily more accurate predictions. It is not a confidence interval for a gene; it does not apply to single-run baselines.",
+    "zh": "这里表示五次独立模型训练的成绩波动有多大。越小表示几次成绩更一致，但不一定更准确。它不是某个基因的置信区间；单次基线不适用。"
+  },
+  "model": {
+    "en": "Each card describes an existing frozen model. Live inference means it can be called here now; recorded results means only its saved experiment scores are shown. A larger parameter count or more complex name does not imply better accuracy.",
+    "zh": "每张卡介绍一个已经冻结的模型。“实时推理”表示现在可以调用它；“已记录结果”表示这里只展示已有实验成绩。参数更多、名字更复杂，不代表更准确。"
+  },
+  "explanations": {
+    "en": "Pick a gene to see explanations already saved in stage 7, if available. These show how changing the model's inputs or disabling a branch affected its answers. They describe model behavior, not proven biological mechanisms.",
+    "zh": "选择基因后，如果阶段 7 留有解释，就在这里展示。解释主要看：换掉某些输入，或关闭某个计算分支后，模型答案变了多少。它说明模型怎么计算，不代表已证明的生物机制。"
+  },
+  "branch": {
+    "en": "A branch was temporarily set to zero for an explanation experiment, without retraining. The number measures how much predictions changed on average. A bigger change means the model depends more on that branch, not that the branch is more correct.",
+    "zh": "解释实验临时把一个分支置零，不重新训练，再看预测平均变了多少。数值越大，说明模型计算越依赖该分支，不代表这个分支更正确或对应真实调控。"
+  },
+  "local": {
+    "en": "For this target, selected feature values were replaced with a reference and the prediction change was measured. A larger effect means greater sensitivity to that replacement. It is not a causal effect of changing a gene in a cell.",
+    "zh": "针对这个目标，把部分输入特征换成参照值，再看预测变化。影响越大，表示模型对这种替换越敏感，不等于在细胞里改动该基因的因果效应。"
+  },
+  "global": {
+    "en": "These feature effects are averaged over validation targets. They describe broad model sensitivity, not this selected gene's personal explanation. Values should not be read as probabilities or biological importance scores.",
+    "zh": "这些特征影响是验证目标的平均汇总，用来观察模型整体对什么输入敏感，并不是当前基因专属的解释。不能把它当成概率或生物学重要性分数。"
+  },
+  "zero": {
+    "en": "This baseline predicts zero change for every gene: assume the intervention does nothing. It is a simple reference, not an assertion that the real biological effect is zero. Only its saved results are displayed here.",
+    "zh": "这个基线把所有基因的变化都预测为 0，相当于先假设干预没有影响。它只是比较用的起点，不是在断言真实生物效应为 0。这里只展示其已保存的实验成绩。"
+  },
+  "mean": {
+    "en": "For each output gene, average its observed responses over training targets. The baseline gives that same 2,000-value average to every new target. It cannot distinguish targets, but had lower evaluation error than Signed GraphSAGE. Live inference is available.",
+    "zh": "先把训练目标的真实响应逐个基因取平均，再把这份 2000 维平均答案用于任何新目标。它不能区分不同目标，但已有评估中误差比 Signed GraphSAGE 更小。当前可以实时调用。"
+  },
+  "ridge": {
+    "en": "Ridge regression learns a restrained linear relationship between control-derived target features and response values. It is a lightweight comparison model. Here you see saved experiment results, not a live Ridge prediction.",
+    "zh": "Ridge 用一套受约束的线性关系，根据目标在对照中的特征估计响应。它是轻量比较模型。这里展示的是已保存实验成绩，不是正在调用 Ridge 推理。"
+  },
+  "mlp": {
+    "en": "This small neural network maps control-derived target features to a full response vector, without using graph connections. It helps compare a neural model with a graph-based one. Only its saved experiment results are displayed.",
+    "zh": "这个小型神经网络从目标的对照特征直接算出完整响应，不使用图连线。它用来比较普通神经网络和图模型的表现。这里只展示其已保存实验成绩。"
+  },
+  "full": {
+    "en": "This is the full model: it separately uses a gene itself, positive neighbors and negative neighbors, plus a target summary shared with every output gene. Live inference uses frozen weights. Greater complexity has not produced better evaluation results than Mean-response.",
+    "zh": "这是完整图模型：分别使用基因自身、正相关邻居、负相关邻居，再结合提供给全部输出基因的目标摘要。可用冻结权重实时推理。模型更复杂，但已有评估并没有胜过平均响应基线。"
+  },
+  "nograph": {
+    "en": "This comparison keeps target conditioning and shared prediction calculations but turns off neighbor messages. Comparing it with the full model asks whether using graph connections adds value. Only saved results are shown here.",
+    "zh": "这个消融模型保留目标条件和共享预测计算，但关闭邻居消息。把它与完整模型比较，是为了检查图连线到底有没有带来帮助。这里只展示已保存成绩。"
+  },
+  "positiveonly": {
+    "en": "This comparison uses positive graph neighbors but disables negative-neighbor messages. Comparing it with the full model checks whether the negative channel helps. A negative correlation is not proven biological inhibition. Only saved results are shown.",
+    "zh": "这个消融模型使用正相关邻居，但关闭负相关邻居通道。与完整模型比较，可以检查负通道是否有帮助。负相关不等于已证明的生物学抑制。这里只展示已保存成绩。"
+  },
+  "comparison": {
+    "en": "These are two separate single-gene predictions using the same inference settings. A-B subtracts their answers gene by gene. It is not a joint intervention, synergy estimate or experimentally observed difference.",
+    "zh": "这里分别对两个单基因做预测，并使用相同推理设置。A-B 只是逐个基因把两个答案相减，不是联合干预、协同作用或实验实测差异。"
+  },
+  "comparisonAgreement": {
+    "en": "Pearson compares the shape of the two predicted vectors; Spearman compares their ordering. High agreement does not mean either is accurate. Constant vectors have undefined correlations. The Mean-response baseline gives identical vectors for all targets by design.",
+    "zh": "Pearson 看两份预测的变化趋势像不像，Spearman 看排序像不像。相似不等于预测准确。常数向量相关系数未定义；平均响应基线本来就会给不同目标同一份答案。"
+  },
+  "comparisonSets": {
+    "en": "Each target has its own Top K list ranked by absolute predicted change. Common candidates appear in both lists; A-specific or B-specific means only in that Top K list, not that the other prediction has no effect. Neighbor overlap compares formal graph neighbors, not response genes.",
+    "zh": "每个目标按预测变化绝对值选自己的 Top K。共同候选在两份名单里都有；A/B 特异只表示仅进入其中一份 Top K，不表示另一个预测完全没变化。邻居重叠比较的是正式图的邻居，不是响应候选。"
+  },
+  "workspace": {
+    "en": "Save records explicitly to keep them in IndexedDB on this browser and site address. They include raw prediction vectors, settings, notes and active genes. Opening a record restores values without calling the model. Export JSON to back up records before clearing browser data.",
+    "zh": "点击保存后，原始预测、设置、备注和当前基因会存入这个浏览器、这个站点地址的 IndexedDB。打开历史直接恢复原值，不重新推理。清理浏览器数据之前请导出 JSON 备份。"
+  }
+}
