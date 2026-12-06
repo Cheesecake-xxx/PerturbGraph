@@ -279,5 +279,21 @@
   "Prediction source": "网络响应来源",
   "Current single prediction": "当前单目标预测",
   "Heatmaps show the union of Top K candidates; scatter and exported CSV contain all panel genes.": "热图展示两份 Top K 的并集；散点图和导出 CSV 包含全部面板基因。",
-  "No current prediction. Open saved analyses in Analysis Workspace or run a new prediction.": "当前暂无预测。可以到分析工作区打开已保存的分析，或运行一次新预测。"
+  "No current prediction. Open saved analyses in Analysis Workspace or run a new prediction.": "当前暂无预测。可以到分析工作区打开已保存的分析，或运行一次新预测。",
+  "Selected Records": "已选择记录",
+  "Target A": "目标 A",
+  "Target B": "目标 B",
+  "self": "自身特征",
+  "positive": "正相关通道",
+  "negative": "负相关通道",
+  "global_condition": "全局扰动条件",
+  "node": "基因节点",
+  "target": "目标基因",
+  "Invalid response vector": "预测响应向量无效",
+  "Gene panels differ": "两份预测的基因面板不一致",
+  "Prediction differs from formal panel": "预测结果与正式基因面板不一致",
+  "Saved record does not match formal panel": "已保存记录与正式基因面板不匹配",
+  "Workspace storage blocked by another tab": "工作区存储被其他标签页占用",
+  "Storage transaction aborted": "存储操作已中止",
+  "Storage unavailable": "本地存储不可用"
 }
